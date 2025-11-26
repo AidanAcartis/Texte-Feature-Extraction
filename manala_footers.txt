@@ -1,0 +1,39 @@
+case 1- Si on trouve deux ou trois ou plus de 20 tirets(ou egales) ('--'/'==', '---'/'===', ...) qui se suivent :
+On enleve toutes les lignes qui les suivent(apres eux)
+
+case 2- On check les dernieres lignes avec des textes qui se suivent (ils sont au nombre de 5 maximmum),
+pas une ligne vide les separant, comme ces deux exemples:
+
+ Filipe Santos
+ CERN - European Laboratory for Particle Physics
+ Switzerland
+
+ I've        bike                      like       | Jody Levine  DoD #275 kV
+     got a       you can        if you      -PF  | Jody.P.Levine@hydro.on.ca
+                         ride it                 | Toronto, Ontario, Canada
+
+=> On check si l'une de ces lignes contiennent des :
+  # Pattern : Nom + Université / Entreprise
+    signature_pattern = re.compile(
+        r"(?i)(university|institute|college|school|laboratory|centre|center|department)"
+    )
+    ou encore mail ou nom de site/domaine
+Alors, on enleve ces lignes(depuis la ligne 1 jusqu'a tomber sur une ligne vide)
+
+case 3- Parfois, le cas de 1 se presentent comme ceux-ci :
+|> -- 
+|> Mike Hoswell - hoswell@ncar.ucar.edu |   Never Stop! / toasted - Bagels    |
+|> Climate and Global Dynamics          | Disclaimer: I represent myself only |
+|> NCAR, PO Box 3000, Boulder CO, 80307 +----------------+--------------------+
+|>   ...So I've got that going for me --- Which is nice. |   Think Clearly.   |
+
+
+: -- 
+: Dick Grady           Salem, NH,  USA            grady@world.std.com
+: So many newsgroups, so little time!
+
+C'est-a-dire, au lieu d'avoir '--' on a '|> --' ou ': -- ' ou encore un 'n'importe_quel_caractere + ' ' + '--'',
+dans ce cas-la, on enleve tous les lignes apres le "'|> --' ou ': -- ' ou encore un 'n'importe_quel_caractere + ' ' + '--'',"
+jusqu'a trouver une ligne vide
+
+case 4: On supprime tous les lignes qui viennent apres une droite horizontale (ligne).
